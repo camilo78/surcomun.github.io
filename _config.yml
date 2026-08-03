@@ -1,0 +1,128 @@
+# Site-wide settings
+# ------------------
+title: Sur Común
+author:
+  name: Tu Nombre
+  email: redaccion@surcomun.com
+
+description: >
+  Pensar el Sur, defender lo común.
+
+lang: es
+
+# Build settings
+# --------------
+theme: minima
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-paginate-v2
+  - jekyll-sitemap
+
+
+paginate: 6
+paginate_path: '/page:num/'
+
+pagination:
+  enabled: true
+  per_page: 6
+  permalink: '/page:num/'
+  sort_field: 'date'
+  sort_reverse: true
+
+sass:
+  style: compressed
+  quiet_deps: true
+  silence_deprecations: [import]
+
+# URL base del sitio (actualizar según necesario)
+url: "https://surcomun.com"
+baseurl: ""
+
+# Minima-specific settings (applicable to Minima v3 and above only)
+# -----------------------------------------------------------------
+minima:
+  # Skin: classic, dark, auto, solarized-light, solarized-dark, solarized
+  skin: auto
+
+  # Mostrar páginas específicas en la navegación
+  nav_pages:
+    - about.md
+    - apoyar.md
+
+  # Mostrar extractos en la página de inicio  
+  show_excerpts: true
+
+  # Formato de fecha (por defecto: "%b %d, %Y")
+  date_format: "%d de %B de %Y"
+
+  # Enlaces de redes sociales
+  social_links:
+    # - title: GitHub
+    #   icon: github
+    #   url: "https://github.com/tu-usuario"
+    # - title: Twitter
+    #   icon: x-twitter
+    #   url: "https://x.com/tu-usuario"
+
+  # Ocultar el enlace del feed RSS
+  hide_site_feed_link: false
+
+# ── Footer ────────────────────────────────────────────────
+footer:
+  description: "Periodismo independiente dedicado a informar, analizar y cuestionar. Desde 2016 contando las historias que importan."
+  email: "contacto@surcomun.com"
+  copyright: "© 2025 Sur Común. Todos los derechos reservados."
+
+  social:
+    - platform: Facebook
+      url: "https://www.facebook.com/profile.php?id=61560191371333"
+      icon: facebook
+    # - platform: Instagram
+    #   url: "https://www.instagram.com/sur_comun/"
+    #   icon: instagram
+    - platform: X
+      url: "https://x.com/sur_comun"
+      icon: x-twitter
+
+  columns:
+    - heading: Secciones
+      links:
+        - text: Editorial
+          url: /categorias/editorial/
+        - text: Tecnología
+          url: /categorias/tecnologia/
+        - text: Cultura
+          url: /categorias/cultura/
+        - text: Política
+          url: /categorias/politica/  
+      # - text: Ciencia
+      #  url: /categorias/ciencia/
+      #- text: Diseño
+      #  url: /categorias/diseno/
+    - heading: Legal
+      links:
+        - text: Política de privacidad
+          url: /privacidad/
+        - text: Términos de uso
+          url: /terminos/
+        - text: Política de cookies
+          url: /cookies/
+    - heading: Nosotros
+      links:
+        - text: Quiénes somos
+          url: /about/
+        - text: Contacto
+          url: /contacto/
+        - text: Apoya Sur Común
+          url: /apoyar/  
+
+kofi:
+  username: camiloalvarado
+  button_text: "Apoya Sur Común"
+
+
+permalink: /:year/:month/:day/:title:output_ext
+
+incremental: true
+future: true

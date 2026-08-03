@@ -1,0 +1,380 @@
+---
+layout: base
+---
+<div class="home">
+  {{ content }}
+
+  {%- assign date_format = site.minima.date_format | default: "%b %-d, %Y" -%}
+
+  {%- comment -%}── Posts paginados (o todos si no hay paginación) ──{%- endcomment -%}
+  {%- if site.pagination.enabled -%}
+    {%- assign paged_posts = paginator.posts -%}
+    {%- assign current_page = paginator.page -%}
+  {%- else -%}
+    {%- assign paged_posts = site.posts -%}
+    {%- assign current_page = 1 -%}
+  {%- endif -%}
+
+  {%- comment -%}── Editorial: siempre el último de categoría editorial ──{%- endcomment -%}
+  {%- assign editorial_post = nil -%}
+  {%- for post in site.posts -%}
+    {%- if editorial_post == nil and post.categories contains "editorial" -%}
+      {%- assign editorial_post = post -%}
+    {%- endif -%}
+  {%- endfor -%}
+
+  {%- comment -%}── Destacados: marcados con featured: true (máx 4) ──{%- endcomment -%}
+  {%- assign featured_posts = site.posts | where: "featured", true | limit: 5 -%}
+
+  {%- comment -%}── Grid: posts paginados sin editorial (salvo hidden: false) ──{%- endcomment -%}
+  {%- assign grid_posts = "" | split: "" -%}
+  {%- for post in paged_posts -%}
+    {%- unless post.categories contains "editorial" and post.hidden != false -%}
+      {%- assign grid_posts = grid_posts | push: post -%}
+    {%- endunless -%}
+  {%- endfor -%}
+
+  {%- comment -%}── Por categoría (solo página 1): posts de 2016 ──{%- endcomment -%}
+  {%- assign category_posts = site.posts | where_exp: "p", "p.date.year < 2020" -%}
+  {%- assign cats_seen = "" | split: "" -%}
+  {%- for post in category_posts -%}
+    {%- assign cat = post.categories | first -%}
+    {%- if cat and cat != "" -%}
+      {%- unless cats_seen contains cat -%}
+        {%- assign cats_seen = cats_seen | push: cat -%}
+      {%- endunless -%}
+    {%- endif -%}
+  {%- endfor -%}
+
+  {%- comment -%}── Más vistos ──{%- endcomment -%}
+  {%- assign popular_posts = site.posts | where: "popular", true -%}
+
+
+  <!-- ══════════════════════════════════════════════
+       EDITORIAL — solo en página 1
+  ══════════════════════════════════════════════ -->
+  {%- if editorial_post -%}
+  <section class="editorial-feature">
+    {%- if editorial_post.cover_image -%}
+    <div class="editorial-feature__img-wrap">
+      <a href="{{ editorial_post.url | relative_url }}" class="editorial-feature__img-link">
+        <img src="{{ editorial_post.cover_image }}"
+             alt="{{ editorial_post.title | escape }}"
+             class="editorial-feature__img"
+             width="800" height="500"
+             fetchpriority="high" />
+      </a>
+      {%- if editorial_post.cover_caption -%}
+      <p class="editorial-feature__caption">{{ editorial_post.cover_caption }}</p>
+      {%- endif -%}
+    </div>
+    {%- endif -%}
+    <div class="editorial-feature__body">
+      <span class="section-badge">Editorial</span>
+       <div class="editorial-rule"></div>
+      <h2 class="editorial-feature__title">
+        <a href="{{ editorial_post.url | relative_url }}">{{ editorial_post.title | escape }}</a>
+      </h2>
+      <p class="editorial-feature__excerpt">
+        {{ editorial_post.excerpt | strip_html | truncatewords: 40 }}
+      </p>
+      <span class="post-meta">{{ editorial_post.date | date: date_format }}</span>
+      {%- if editorial_post.tags.size > 0 -%}
+      <div class="post-tags">
+        {%- for tag in editorial_post.tags limit: 4 -%}
+          <a href="{{ '/tags/' | relative_url }}?tag={{ tag | url_encode }}" class="post-tag"># {{ tag }}</a>
+        {%- endfor -%}
+      </div>
+      {%- endif -%}
+    </div>
+  </section>
+  {%- endif -%}
+
+
+  <!-- ══════════════════════════════════════════════
+       DESTACADOS — solo página 1
+  ══════════════════════════════════════════════ -->
+  {%- if featured_posts.size > 0 -%}
+  {%- assign main_post = featured_posts | first -%}
+  {%- assign main_mins = main_post.content | number_of_words | divided_by: 200 -%}
+  {%- if main_mins < 1 -%}{%- assign main_mins = 1 -%}{%- endif -%}
+  <section class="featured-section">
+
+    <article class="featured-main">
+      <div class="featured-main__text">
+        {%- if main_post.categories.size > 0 -%}
+          <div class="featured-main__kicker">{{ main_post.categories | first }}</div>
+        {%- endif -%}
+        <h2 class="featured-main__title">
+          <a href="{{ main_post.url | relative_url }}">{{ main_post.title | escape }}</a>
+        </h2>
+        <p class="featured-main__excerpt">{{ main_post.content | strip_html | truncatewords: 100 }}</p>
+        {%- if main_post.author -%}
+        <span class="featured-main__author">Por <a href="{{ '/autores/' | relative_url }}?autor={{ main_post.author | url_encode }}" class="author-link">{{ main_post.author }}</a></span>
+        {%- endif -%}
+        <span class="featured-main__readtime">{{ main_mins }} MIN DE LECTURA</span>
+      </div>
+      {%- if main_post.cover_image -%}
+      <div class="featured-main__img-wrap">
+        <a href="{{ main_post.url | relative_url }}">
+          <img src="{{ main_post.cover_image }}" alt="{{ main_post.title | escape }}" class="featured-main__img" width="720" height="450" fetchpriority="high" />
+        </a>
+        {%- if main_post.cover_caption -%}
+          <p class="featured-main__caption" style="text-align: center;">{{ main_post.cover_caption }}</p>
+        {%- endif -%}
+      </div>
+      {%- endif -%}
+    </article>
+
+    {%- if featured_posts.size > 1 -%}
+    <div class="featured-list">
+      {%- for post in featured_posts offset: 1 -%}
+      {%- assign mins = post.content | number_of_words | divided_by: 200 -%}
+      {%- if mins < 1 -%}{%- assign mins = 1 -%}{%- endif -%}
+      <article class="featured-item">
+        <div class="featured-item__body">
+          {%- if post.categories.size > 0 -%}
+          <span class="featured-item__kicker">{{ post.categories | first }}</span>
+          {%- endif -%}
+          <h3 class="featured-item__title">
+            <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+          </h3>
+          <p class="featured-item__excerpt">{{ post.excerpt | strip_html | truncatewords: 18 }}</p>
+          {%- if post.author -%}
+          <span class="featured-item__author">Por <a href="{{ '/autores/' | relative_url }}?autor={{ post.author | url_encode }}" class="author-link">{{ post.author }}</a></span>
+          {%- endif -%}
+          <span class="featured-item__readtime">{{ mins }} MIN DE LECTURA</span>
+        </div>
+        {%- if post.cover_image -%}
+        <a href="{{ post.url | relative_url }}" class="featured-item__img-link" tabindex="-1">
+          <img src="{{ post.cover_image }}" alt="{{ post.title | escape }}" class="featured-item__img" loading="lazy" />
+        </a>
+        {%- endif -%}
+      </article>
+      {%- endfor -%}
+    </div>
+    {%- endif -%}
+
+  </section>
+  {%- endif -%}
+
+
+  <!-- ══════════════════════════════════════════════
+       CUERPO: main (68%) + aside (30%)
+  ══════════════════════════════════════════════ -->
+  <div class="home-body">
+    <main class="home-main">
+
+      <!-- ── ÚLTIMAS NOTICIAS: grid 3 columnas paginado ── -->
+      {%- if grid_posts.size > 0 -%}
+      <section class="home-section">
+        <h2 class="home-section__heading">Últimas publicaciones</h2>
+        <div class="latest-grid">
+          {%- for post in grid_posts -%}
+          {%- assign mins = post.content | number_of_words | divided_by: 200 -%}
+          {%- if mins < 1 -%}{%- assign mins = 1 -%}{%- endif -%}
+          <article class="news-card">
+            {%- if post.cover_image -%}
+            <a href="{{ post.url | relative_url }}" class="news-card__img-link">
+              <img src="{{ post.cover_image }}" alt="{{ post.title | escape }}" class="news-card__img" width="160" height="100" loading="lazy">
+            </a>
+            {%- endif -%}
+            <div class="news-card__body">
+              {%- if post.categories.size > 0 -%}
+                <a href="{{ '/categorias/' | append: post.categories.first | relative_url }}/" class="post-category">{{ post.categories | first }}</a>
+              {%- endif -%}
+              <h3 class="news-card__title">
+                <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+              </h3>
+              {%- assign author_display = post.author | join: ", " -%}
+              {%- if author_display != "" -%}
+                <span class="news-card__author">Por: <a href="{{ '/autores/' | relative_url }}?autor={{ post.author | url_encode }}">{{ author_display }}</a></span>
+              {%- endif -%}
+              <p class="news-card__excerpt">{{ post.excerpt | strip_html | truncatewords: 16 }}</p>
+              <div class="news-card__footer">
+                <span class="post-meta">{{ post.date | date: date_format }}</span>
+                <span class="news-card__readtime">{{ mins }} min de lectura</span>
+              </div>
+            </div>
+          </article>
+          {%- endfor -%}
+        </div>
+      </section>
+      {%- endif -%}
+
+      <!-- ── PAGINACIÓN ── -->
+      {%- if paginator.total_pages > 1 -%}
+      <nav class="pagination" aria-label="Paginación">
+        {%- if paginator.previous_page -%}
+          <a href="{{ paginator.previous_page_path | relative_url }}" class="pagination__btn pagination__btn--prev">
+            &larr; Anterior
+          </a>
+        {%- else -%}
+          <span class="pagination__btn pagination__btn--prev pagination__btn--disabled">&larr; Anterior</span>
+        {%- endif -%}
+
+        <div class="pagination__pages">
+          {%- for i in (1..paginator.total_pages) -%}
+            {%- if i == paginator.page -%}
+              <span class="pagination__page pagination__page--active">{{ i }}</span>
+            {%- elsif i == 1 -%}
+              <a href="{{ '/' | relative_url }}" class="pagination__page">{{ i }}</a>
+            {%- else -%}
+              <a href="{{ site.paginate_path | replace: ':num', i | relative_url }}" class="pagination__page">{{ i }}</a>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+
+        {%- if paginator.next_page -%}
+          <a href="{{ paginator.next_page_path | relative_url }}" class="pagination__btn pagination__btn--next">
+            Siguiente &rarr;
+          </a>
+        {%- else -%}
+          <span class="pagination__btn pagination__btn--next pagination__btn--disabled">Siguiente &rarr;</span>
+        {%- endif -%}
+      </nav>
+      {%- endif -%}
+
+      <!-- ── POR CATEGORÍA: solo en página 1 ── -->
+      {%- if current_page == 1 and category_posts.size > 0 -%}
+      <section class="home-section">
+        <h2 class="home-section__heading">Por categoría</h2>
+        {%- for cat in cats_seen -%}
+        <div class="category-group">
+          <h3 class="category-group__label">{{ cat }}</h3>
+          <div class="category-group__grid">
+            {%- for post in category_posts -%}
+              {%- if post.categories contains cat -%}
+              <article class="news-card news-card--sm">
+                {%- if post.cover_image -%}
+                <a href="{{ post.url | relative_url }}" class="news-card__img-link">
+                  <img src="{{ post.cover_image }}" alt="{{ post.title | escape }}" class="news-card__img" width="160" height="100" loading="lazy">
+                </a>
+                {%- endif -%}
+                <div class="news-card__body">
+                  <h3 class="news-card__title">
+                    <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+                  </h3>
+                  {%- assign author_display = post.author | join: ", " -%}
+                  {%- if author_display != "" -%}
+                    <span class="news-card__author">Por: <a href="{{ '/autores/' | relative_url }}?autor={{ post.author | url_encode }}">{{ author_display }}</a></span>
+                  {%- endif -%}
+                  <p class="news-card__excerpt">{{ post.excerpt | strip_html | truncatewords: 14 }}</p>
+                  <span class="post-meta">{{ post.date | date: date_format }}</span>
+                </div>
+              </article>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        </div>
+        {%- endfor -%}
+      </section>
+      {%- endif -%}
+
+    </main>
+
+    <!-- ══════════════════════════════════════════════
+         ASIDE — Más vistos
+    ══════════════════════════════════════════════ -->
+    <aside class="home-aside">
+      {%- if popular_posts.size > 0 -%}
+      <div class="most-viewed">
+        <h2 class="most-viewed__heading">Más vistos</h2>
+        <ol class="most-viewed__list">
+          {%- for post in popular_posts limit: 7 -%}
+          <li class="most-viewed__item">
+            <span class="most-viewed__num">{{ forloop.index }}</span>
+            <div class="most-viewed__content">
+              {%- if post.categories.size > 0 -%}
+                <a href="{{ '/categorias/' | append: post.categories.first | relative_url }}/" class="post-category">{{ post.categories | first }}</a>
+              {%- endif -%}
+              <a href="{{ post.url | relative_url }}" class="most-viewed__title">
+                {{ post.title | escape }}
+              </a>
+              {%- if post.author -%}
+              <span class="most-viewed__author">Por: <a href="{{ '/autores/' | relative_url }}?autor={{ post.author | url_encode }}" class="author-link">{{ post.author }}</a></span>
+              {%- endif -%}
+              <span class="post-meta">{{ post.date | date: date_format }}</span>
+            </div>
+          </li>
+          {%- endfor -%}
+        </ol>
+      </div>
+      {%- endif -%}
+    </aside>
+
+  </div><!-- /home-body -->
+<!-- <hr class="divisor"> -->
+  <!-- ══════════════════════════════════════════════
+       PROMO — Video + Slogan
+  ══════════════════════════════════════════════ -->
+  <div class="promo-banner">
+    <div class="promo-banner__video">
+      <div class="promo-banner__video-wrap">
+        <div class="yt-facade" data-id="DwF3osDXuN4" role="button" tabindex="0" aria-label="Reproducir video de Sur Común">
+          <img src="https://i.ytimg.com/vi/DwF3osDXuN4/hqdefault.jpg"
+               alt="Sur Común — Video institucional"
+               width="480" height="360"
+               loading="lazy">
+          <span class="yt-facade__play" aria-hidden="true">▶</span>
+        </div>
+      </div>
+      <script>
+      (function(){
+        var f = document.querySelector('.yt-facade');
+        if (!f) return;
+        function load() {
+          var id = f.dataset.id;
+          var iframe = document.createElement('iframe');
+          iframe.src = 'https://www.youtube.com/embed/' + id + '?autoplay=1&mute=1';
+          iframe.title = 'Sur Común — Video institucional';
+          iframe.setAttribute('frameborder','0');
+          iframe.setAttribute('allowfullscreen','');
+          iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+          f.parentNode.replaceChild(iframe, f);
+        }
+        f.addEventListener('click', load);
+        f.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' ') load(); });
+      })();
+      </script>
+    </div>
+    <div class="promo-banner__body">
+      <span class="promo-banner__kicker">Acerca de Sur Común</span>
+      <h2 class="promo-banner__headline">¿Por qué “Sur Común”?</h2>
+      <p class="promo-banner__text">Sur por el lugar desde el que escribimos, con sus condiciones materiales y su tradición intelectual propia. Común por aquello que no debería estar cercado: el conocimiento, la cultura, lo público. El nombre es una posición, no una consigna.</p>
+      <a href="{{ '/about' | relative_url }}" class="promo-banner__btn">Conocenos &rarr;</a>
+    </div>
+  </div>
+<!-- <hr class="divisor"> -->
+
+  <!-- ══════════════════════════════════════════════
+       PASATIEMPOS — Crucigrama + Caricatura
+  ══════════════════════════════════════════════ -->
+  <section class="pasatiempos">
+
+    <div class="pasatiempos__col">
+      <h2 class="pasatiempos__heading">Crucigrama</h2>
+      <div class="pasatiempos__frame">
+        {% include crucigrama.html id="ejemplo" %}
+      </div>
+    </div>
+
+    <div class="pasatiempos__col">
+      <h2 class="pasatiempos__heading">Caricatura editorial</h2>
+      <div class="pasatiempos__cartoon">
+        <figure class="cartoon">
+          <img
+            src="{{ '/assets/img/Eneko_01.jpg' | relative_url }}"
+            alt="Caricatura de Eneko (ca. 2000s), sátira sobre la ausencia de principios en la política internacional."
+            class="cartoon__img"
+            width="735" height="897"
+            loading="lazy">
+          <figcaption class="cartoon__caption">
+            Caricatura de <em>Eneko</em> (ca. 2000s).
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+
+  </section>
+</div><!-- /home -->
