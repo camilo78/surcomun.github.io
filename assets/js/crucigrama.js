@@ -267,7 +267,8 @@
       };
     }
 
-    // Tacha las pistas cuya palabra está completa y es correcta.
+    // Tacha las pistas cuya palabra tiene todas las casillas llenas, aunque
+    // tenga errores: de señalarlos se encarga "Verificar".
     function updateDoneClues() {
       var items = wrap.querySelectorAll('.cw-clue-item');
       for (var i = 0; i < items.length; i++) {
@@ -277,7 +278,7 @@
         var cells = wordCells(wo, dk === 'h' ? 'horizontal' : 'vertical');
         var done  = true;
         for (var k = 0; k < cells.length; k++) {
-          if (userGrid[cells[k].r][cells[k].c] !== grid[cells[k].r][cells[k].c].letter) { done = false; break; }
+          if (!userGrid[cells[k].r][cells[k].c]) { done = false; break; }
         }
         items[i].classList.toggle('cw-clue-item--done', done);
       }

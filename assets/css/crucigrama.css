@@ -276,7 +276,7 @@
   color: #374151;
 }
 
-/* Palabra completa y correcta */
+/* Palabra con todas sus casillas llenas */
 .cw-clue-item--done span:last-child {
   text-decoration: line-through;
 }
