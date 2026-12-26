@@ -10,8 +10,8 @@
 {% assign cw_data = site.data.crucigramas[cw_id] %}
 
 {% if cw_data %}
-<link rel="stylesheet" href="{{ '/assets/css/crucigrama.min.css' | relative_url }}" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="{{ '/assets/css/crucigrama.min.css' | relative_url }}"></noscript>
+<link rel="stylesheet" href="{{ '/assets/css/crucigrama.min.css' | relative_url }}?v={{ site.time | date: '%s' }}" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="{{ '/assets/css/crucigrama.min.css' | relative_url }}?v={{ site.time | date: '%s' }}"></noscript>
 
 <div class="cw-wrapper" id="cw-{{ cw_id }}">
 
@@ -67,7 +67,7 @@
 </div><!-- /cw-wrapper -->
 
 <!-- Motor + init: diferidos, no bloquean el render -->
-<script src="{{ '/assets/js/crucigrama.min.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/crucigrama.min.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 <script>
 (function () {
   var data = {{ cw_data | jsonify }};

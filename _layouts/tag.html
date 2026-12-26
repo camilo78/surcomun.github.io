@@ -2,7 +2,6 @@
 layout: base
 ---
 <div class="home">
-  {%- assign date_format = site.minima.date_format | default: "%b %-d, %Y" -%}
 
   <header class="category-header">
     <h1 class="category-header__title"># {{ page.tag }}</h1>
@@ -36,7 +35,7 @@ layout: base
         {%- endif -%}
         <p class="news-card__excerpt">{{ post.excerpt | strip_html | truncatewords: 18 }}</p>
         <div class="news-card__footer">
-          <span class="post-meta">{{ post.date | date: date_format }}</span>
+          <span class="post-meta">{% include fecha.html fecha=post.date %}</span>
           <span class="news-card__readtime">{{ mins }} min de lectura</span>
         </div>
       </div>

@@ -85,7 +85,8 @@ html {
 // ============================================================
 
 :root {
-  --minima-brand-color:           #627C8C;
+  // Texto secundario pequeño: 6,2:1 sobre el fondo claro.
+  --minima-brand-color:           #4e6370;
   --minima-brand-color-light:     #dce7ed;
   --minima-brand-color-dimmed:    #4e6370;
   --minima-brand-color-dark:      #2B3034;
@@ -96,8 +97,11 @@ html {
   --minima-text-color:            #2B3034;
   --minima-background-color:      #fdfeff;
   --minima-code-background-color: #eef2f5;
-  --minima-link-base-color:       #E93C35;
-  --minima-link-visited-color:    #c4312b;
+  // El rojo de marca (#E93C35) da 4,0:1 sobre el fondo: alcanza para
+  // líneas, botones y logo, no para letra pequeña. Los textos en rojo
+  // usan este tono, más oscuro en claro y más claro en oscuro.
+  --minima-link-base-color:       #c4312b;
+  --minima-link-visited-color:    #8f2a26;
   --minima-link-hover-color:      #2B3034;
   --minima-border-color-01:       #B9C7D2;
   --minima-border-color-02:       #d6e2ea;
@@ -121,8 +125,8 @@ html {
     --minima-text-color:            #DCE7ED;
     --minima-background-color:      #2B3034;
     --minima-code-background-color: #353c41;
-    --minima-link-base-color:       #E93C35;
-    --minima-link-visited-color:    #ff6b65;
+    --minima-link-base-color:       #ff6b65;
+    --minima-link-visited-color:    #ff9a95;
     --minima-link-hover-color:      #EAF1F5;
     --minima-border-color-01:       #627C8C;
     --minima-border-color-02:       #4e6370;
@@ -146,8 +150,8 @@ html {
   --minima-text-color:            #DCE7ED;
   --minima-background-color:      #2B3034;
   --minima-code-background-color: #353c41;
-  --minima-link-base-color:       #E93C35;
-  --minima-link-visited-color:    #ff6b65;
+  --minima-link-base-color:       #ff6b65;
+  --minima-link-visited-color:    #ff9a95;
   --minima-link-hover-color:      #EAF1F5;
   --minima-border-color-01:       #627C8C;
   --minima-border-color-02:       #4e6370;
@@ -300,7 +304,7 @@ html[data-theme="dark"] {
   transition: color 0.15s;
 
   &--active {
-    color: #E93C35;
+    color: var(--minima-link-base-color);
   }
 
   &:hover {
@@ -406,8 +410,18 @@ html[data-theme="dark"] {
 // — Tablet: masthead respeta los márgenes globales (1024px) —
 
 
+.post-meta { color: var(--minima-brand-color); }
+
 // — Móvil: [toggle | logo | search | hamburger] en una sola barra —
 @media (max-width: 768px) {
+  // 44px: tamaño cómodo para tocar con el dedo.
+  .theme-toggle, .search-btn, .nav-hamburger {
+    min-width: 44px;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+  }
+
   .site-header { position: relative; }
 
   .nav-hamburger { display: flex; }
@@ -478,7 +492,7 @@ html[data-theme="dark"] {
   &__day,
   &__time {
     font-weight: 700;
-    color: #E93C35;
+    color: var(--minima-link-base-color);
     font-variant-numeric: tabular-nums;
   }
 
@@ -634,7 +648,7 @@ body.search-open { overflow: hidden; }
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #E93C35;
+    color: var(--minima-link-base-color);
     align-self: center;
     white-space: nowrap;
   }
@@ -688,7 +702,7 @@ body.search-open { overflow: hidden; }
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #E93C35;
+  color: var(--minima-link-base-color);
   text-decoration: none;
   border-bottom: 1px solid transparent;
   transition: border-color 0.15s;
@@ -751,7 +765,6 @@ body.search-open { overflow: hidden; }
   &__readtime {
     font-size: 0.78rem;
     color: var(--minima-brand-color);
-    opacity: 0.8;
   }
 
   &__share {
@@ -906,7 +919,7 @@ body.search-open { overflow: hidden; }
   font-family: $font-sans;
   font-size: 0.72rem;
   line-height: 1.5;
-  color: var(--minima-brand-color-dark);
+  color: var(--minima-caption-color);
   padding: 0.55rem 0.75rem;
  // border-left: 3px solid var(--minima-border-color-01);
  // background: var(--minima-code-background-color);
@@ -1042,7 +1055,7 @@ body.search-open { overflow: hidden; }
     margin: 0;
   }
 
-  .post-meta { font-size: $font-size-meta; opacity: 0.55; margin-top: auto; padding-top: 0.3rem; }
+  .post-meta { font-size: $font-size-meta; margin-top: auto; padding-top: 0.3rem; }
 }
 
 .post-content img {
@@ -1068,11 +1081,10 @@ body.search-open { overflow: hidden; }
   figcaption {
     font-family: $font-sans;
     font-size: 0.68rem;
-    color: var(--minima-brand-color-dark);
+    color: var(--minima-caption-color);
     text-align: right;
     padding-top: 0.35rem;
     margin: 0;
-    opacity: 0.65;
     line-height: 1.4;
     display: block;
   }
@@ -1088,11 +1100,10 @@ body.search-open { overflow: hidden; }
   font-weight: 700;
   letter-spacing: 0.07em;
   text-transform: uppercase;
-  color: #ffffff;
-  background-color: #E93C35;
-  padding: 2px 7px;
-  border-radius: 3px;
-  margin-bottom: 0.35rem;
+  text-decoration: none;
+
+  // Como los destacados: texto rojo, sin barra, para no competir con el título.
+  &, &:visited { color: var(--minima-link-base-color); }
 }
 
 .section-badge {
@@ -1328,7 +1339,6 @@ body.search-open { overflow: hidden; }
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--minima-link-base-color);
-    opacity: 0.85;
   }
 
   &__title {
@@ -1458,7 +1468,6 @@ body.search-open { overflow: hidden; }
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--minima-link-base-color);
-    opacity: 0.8;
   }
 
   &__title {
@@ -1749,11 +1758,10 @@ body.search-open { overflow: hidden; }
     font-weight: 700;
     letter-spacing: 0.08em;
     color: var(--minima-brand-color);
-    opacity: 0.75;
     &::before { content: "·"; margin-right: 0.35rem; }
   }
 
-  .post-meta { font-size: $font-size-meta; opacity: 0.55; }
+  .post-meta { font-size: $font-size-meta; }
 
   // Variante pequeña para sección de categorías
   &--sm {
@@ -1939,7 +1947,7 @@ body.search-open { overflow: hidden; }
     font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: #E93C35;
+    color: #ff6b65; // el panel es oscuro en los dos temas
   }
 
   &__headline {
@@ -1953,8 +1961,8 @@ body.search-open { overflow: hidden; }
   }
 
   &__text {
-    font-family: Georgia, 'Times New Roman', serif;
-    font-size: 1.1rem;
+    font-family: $font-serif-body;
+    font-size: 1.2rem;
     line-height: 1.5;
     color: #B9C7D2;
     margin: 0;
@@ -2064,15 +2072,6 @@ body.search-open { overflow: hidden; }
     &:last-child { border-bottom: none; }
   }
 
-  &__num {
-    font-size: 1.6rem;
-    font-weight: 800;
-    color: var(--minima-border-color-01);
-    line-height: 1;
-    flex-shrink: 0;
-    min-width: 1.4rem;
-  }
-
   &__content {
     display: flex;
     flex-direction: column;
@@ -2099,7 +2098,7 @@ body.search-open { overflow: hidden; }
     color: var(--minima-brand-color);
   }
 
-  .post-meta { font-size: $font-size-meta; line-height: 1.4; opacity: 0.55; }
+  .post-meta { font-size: $font-size-meta; line-height: 1.4; }
 }
 
 
@@ -2151,11 +2150,10 @@ body.search-open { overflow: hidden; }
     font-weight: 700;
     letter-spacing: 0.08em;
     color: var(--minima-brand-color);
-    opacity: 0.75;
     &::before { content: "·"; margin-right: 0.3rem; }
   }
 
-  .post-meta { font-size: $font-size-meta; opacity: 0.55; }
+  .post-meta { font-size: $font-size-meta; }
 }
 
 // ============================================================
@@ -2212,7 +2210,7 @@ body.search-open { overflow: hidden; }
     aspect-ratio: 3/4;
   }
 
-  // Más vistos: 2 columnas cuando ocupa ancho completo
+  // Recomendados: 2 columnas cuando ocupa ancho completo
   .most-viewed__list {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -2246,6 +2244,11 @@ body.search-open { overflow: hidden; }
 }
 
 @media (max-width: 480px) {
+  // El relleno iguala el botón de más que hay a la derecha, así el logo
+  // queda centrado sin encogerse.
+  .site-title { padding: 0 0 0 44px; }
+  .site-masthead .site-logo { width: 110px; }
+
   .news-card {
     flex-direction: column;
 
@@ -2316,10 +2319,18 @@ h4, h5, h6 {
 .post-content {
   font-family: $font-serif-body;
   font-size: 1.35rem;
-  line-height: 1.2;
+  line-height: 1.45;
   font-feature-settings: "liga", "kern", "onum";
   font-variant-ligatures: common-ligatures;
   font-variant-numeric: oldstyle-nums;
+
+  // Las citas son parte de la lectura: casi del tamaño del texto.
+  blockquote {
+    font-size: 0.95em;
+    color: var(--minima-text-color);
+    border-left-color: #E93C35;
+    margin: 1.5rem 0;
+  }
 }
 
 // Nombre del sitio — display bold
@@ -2441,7 +2452,7 @@ h4, h5, h6 {
     line-height: 1.5;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: #E93C35;
+    color: var(--minima-link-base-color);
     margin: 0 0 0.5rem;
     padding-bottom: 0.55rem;
     border-bottom: 1px solid var(--minima-border-color-01);
@@ -2647,7 +2658,7 @@ h4, h5, h6 {
   &__caption {
     font-family: $font-sans;
     font-size: 0.8rem;
-    color: var(--minima-brand-color-dark);
+    color: var(--minima-caption-color);
     text-align: center;
     line-height: 1.5;
     padding: 0 0.5rem;
@@ -2845,7 +2856,7 @@ h4, h5, h6 {
     line-height: 1.5;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: #E93C35;
+    color: var(--minima-link-base-color);
     margin: 0 0 0.5rem;
   }
 

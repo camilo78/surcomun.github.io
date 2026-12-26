@@ -2,7 +2,6 @@
 layout: base
 ---
 <div class="home">
-  {%- assign date_format = site.minima.date_format | default: "%b %-d, %Y" -%}
   {%- assign cat_posts = site.posts | where_exp: "p", "p.categories contains page.category" -%}
 
   <header class="category-header">
@@ -16,7 +15,7 @@ layout: base
     <article class="news-card">
       {%- if post.cover_image -%}
       <a href="{{ post.url | relative_url }}" class="news-card__img-link">
-        <img src="{{ post.cover_image }}" alt="{{ post.title | escape }}" class="news-card__img" />
+        <img src="{{ post.cover_image }}" alt="{{ post.title | escape }}" class="news-card__img" {% include srcset-attrs.html src=post.cover_image sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 380px" %} loading="lazy" />
       </a>
       {%- endif -%}
       <div class="news-card__body">
@@ -28,7 +27,7 @@ layout: base
           <span class="news-card__author">Por: {{ author_display }}</span>
         {%- endif -%}
         <p class="news-card__excerpt">{{ post.excerpt | strip_html | truncatewords: 20 }}</p>
-        <span class="post-meta">{{ post.date | date: date_format }}</span>
+        <span class="post-meta">{% include fecha.html fecha=post.date %}</span>
       </div>
     </article>
     {%- endfor -%}

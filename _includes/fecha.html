@@ -1,0 +1,8 @@
+{%- comment -%}
+  Fecha en español: «3 de agosto de 2026». El filtro `date` de Liquid
+  escribe el mes en inglés, así que el nombre se toma de esta lista.
+  Uso:  {% include fecha.html fecha=post.date %}
+{%- endcomment -%}
+{%- assign _meses = "enero,febrero,marzo,abril,mayo,junio,julio,agosto,septiembre,octubre,noviembre,diciembre" | split: "," -%}
+{%- assign _mes = include.fecha | date: "%-m" | minus: 1 -%}
+{{ include.fecha | date: "%-d" }} de {{ _meses[_mes] }} de {{ include.fecha | date: "%Y" -}}

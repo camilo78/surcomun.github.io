@@ -29,7 +29,7 @@
 
 .cw-meta {
   font-size: 0.8rem;
-  color: #9ca3af;
+  color: #6b7280;
   display: flex;
   gap: 1rem;
   flex-wrap: wrap;
@@ -79,14 +79,14 @@
 }
 
 .cw-btn--primary {
-  background: #1d4ed8;
+  background: #c4312b;
   color: #fff;
-  border-color: #1d4ed8;
+  border-color: #c4312b;
 }
 
 .cw-btn--primary:hover {
-  background: #1e40af;
-  border-color: #1e40af;
+  background: #9f2722;
+  border-color: #9f2722;
 }
 
 .cw-btn--danger {
@@ -276,6 +276,15 @@
   color: #374151;
 }
 
+/* Palabra completa y correcta */
+.cw-clue-item--done span:last-child {
+  text-decoration: line-through;
+}
+
+.cw-clue-item--done:not(.cw-clue-item--active) {
+  color: #6b7280;
+}
+
 /* ── Mensaje de éxito ── */
 .cw-success {
   display: none;
@@ -349,12 +358,12 @@
   html:not([data-theme="light"]) .cw-btn { background: #1f2937; color: #e5e7eb; border-color: #4b5563; }
   html:not([data-theme="light"]) .cw-btn:hover { background: #374151; border-color: #6b7280; }
   html:not([data-theme="light"]) .cw-btn:active { background: #4b5563; }
-  html:not([data-theme="light"]) .cw-btn--primary { background: #2563eb; color: #fff; border-color: #2563eb; }
-  html:not([data-theme="light"]) .cw-btn--primary:hover { background: #1d4ed8; border-color: #1d4ed8; }
+  html:not([data-theme="light"]) .cw-btn--primary { background: #c4312b; color: #fff; border-color: #c4312b; }
+  html:not([data-theme="light"]) .cw-btn--primary:hover { background: #9f2722; border-color: #9f2722; }
   html:not([data-theme="light"]) .cw-btn--danger { background: #1f2937; color: #f87171; border-color: #7f1d1d; }
   html:not([data-theme="light"]) .cw-btn--danger:hover { background: #2d1515; border-color: #dc2626; }
   html:not([data-theme="light"]) .cw-description { color: #9ca3af; }
-  html:not([data-theme="light"]) .cw-meta { color: #6b7280; }
+  html:not([data-theme="light"]) .cw-meta { color: #9ca3af; }
   html:not([data-theme="light"]) .cw-table { border-color: #e5e7eb; }
   html:not([data-theme="light"]) .cw-cell { background: #1f2937; border-color: #4b5563; }
   html:not([data-theme="light"]) .cw-cell--black { background: #e5e7eb; border-color: #e5e7eb; }
@@ -384,12 +393,12 @@ html[data-theme="dark"] .cw-timer { color: #e5e7eb; background: #374151; }
 html[data-theme="dark"] .cw-btn { background: #1f2937; color: #e5e7eb; border-color: #4b5563; }
 html[data-theme="dark"] .cw-btn:hover { background: #374151; border-color: #6b7280; }
 html[data-theme="dark"] .cw-btn:active { background: #4b5563; }
-html[data-theme="dark"] .cw-btn--primary { background: #2563eb; color: #fff; border-color: #2563eb; }
-html[data-theme="dark"] .cw-btn--primary:hover { background: #1d4ed8; border-color: #1d4ed8; }
+html[data-theme="dark"] .cw-btn--primary { background: #c4312b; color: #fff; border-color: #c4312b; }
+html[data-theme="dark"] .cw-btn--primary:hover { background: #9f2722; border-color: #9f2722; }
 html[data-theme="dark"] .cw-btn--danger { background: #1f2937; color: #f87171; border-color: #7f1d1d; }
 html[data-theme="dark"] .cw-btn--danger:hover { background: #2d1515; border-color: #dc2626; }
 html[data-theme="dark"] .cw-description { color: #9ca3af; }
-html[data-theme="dark"] .cw-meta { color: #6b7280; }
+html[data-theme="dark"] .cw-meta { color: #9ca3af; }
 html[data-theme="dark"] .cw-table { border-color: #e5e7eb; }
 html[data-theme="dark"] .cw-cell { background: #1f2937; border-color: #4b5563; }
 html[data-theme="dark"] .cw-cell--black { background: #e5e7eb; border-color: #e5e7eb; }
@@ -405,6 +414,7 @@ html[data-theme="dark"] .cw-clues-col h3 { color: #f9fafb; border-color: #f9fafb
 html[data-theme="dark"] .cw-clue-item { color: #d1d5db; }
 html[data-theme="dark"] .cw-clue-item:hover { background: #374151; }
 html[data-theme="dark"] .cw-clue-item--active { background: #78350f; color: #fef3c7; }
+html[data-theme="dark"] .cw-clue-item--done:not(.cw-clue-item--active) { color: #9ca3af; }
 html[data-theme="dark"] .cw-clue-item__num { color: #9ca3af; }
 html[data-theme="dark"] .cw-clue-item--active .cw-clue-item__num { color: #fde68a; }
 html[data-theme="dark"] .cw-active-clue { background: #1f2937; border-color: #374151; color: #d1d5db; }

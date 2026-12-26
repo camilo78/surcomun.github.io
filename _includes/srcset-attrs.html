@@ -1,0 +1,6 @@
+{%- comment -%}
+  Atributos `srcset` y `sizes` de una portada, o nada si no tiene versiones.
+  Uso:  <img src="…" {% include srcset-attrs.html src=post.cover_image sizes="…" %}>
+{%- endcomment -%}
+{%- capture _srcset -%}{%- include srcset-portada.html src=include.src -%}{%- endcapture -%}
+{%- if _srcset != "" -%}srcset="{{ _srcset }}" sizes="{{ include.sizes }}"{%- endif -%}

@@ -2,7 +2,7 @@
 # ------------------
 title: Sur Común
 author:
-  name: Tu Nombre
+  name: Sur Común
   email: redaccion@surcomun.com
 
 description: >
@@ -55,9 +55,6 @@ minima:
 
   # Mostrar extractos en la página de inicio  
   show_excerpts: true
-
-  # Formato de fecha (por defecto: "%b %d, %Y")
-  date_format: "%d de %B de %Y"
 
   # Enlaces de redes sociales
   social_links:

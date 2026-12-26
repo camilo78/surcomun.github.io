@@ -278,7 +278,8 @@ $table-border-color: $lm-table-border-color;
 
   @include lm-highlight;
 
-  @media (prefers-color-scheme: dark) {
+  // Sigue al botón de tema, no al sistema.
+  html[data-theme="dark"] {
 
     @include dm-highlight;
   }

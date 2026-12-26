@@ -116,20 +116,15 @@
 <script>
 (function () {
   // ── Tema claro/oscuro ──
-  // Sin preferencia guardada no forzamos nada: dejamos el atributo sin
-  // poner para que mande la media query `prefers-color-scheme` y el sitio
-  // siga al sistema. Antes se escribía 'light' por defecto, así que a quien
-  // tuviera el sistema en oscuro le salía la página clara igual.
+  // El sitio abre siempre en claro, aunque el sistema esté en oscuro:
+  // _layouts/base.html ya trae data-theme="light". Solo el botón lo cambia,
+  // y la elección se guarda para las próximas visitas.
   var html = document.documentElement;
   var saved = localStorage.getItem('theme');
   if (saved) html.setAttribute('data-theme', saved);
 
   function temaActual() {
-    var attr = html.getAttribute('data-theme');
-    if (attr) return attr;
-    return window.matchMedia('(prefers-color-scheme: dark)').matches
-      ? 'dark'
-      : 'light';
+    return html.getAttribute('data-theme');
   }
 
   document.getElementById('theme-toggle').addEventListener('click', function () {

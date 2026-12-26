@@ -2,7 +2,6 @@
 layout: base
 ---
 <div class="home author-page">
-  {%- assign date_format = site.minima.date_format | default: "%b %-d, %Y" -%}
   {%- assign all_authors = site.posts | map: "author" | compact | uniq | sort -%}
 
   <header class="category-header">
@@ -38,11 +37,12 @@ layout: base
   <script id="posts-data-autores" type="application/json">
   [
     {%- for post in site.posts -%}
+    {%- capture fecha -%}{% include fecha.html fecha=post.date %}{%- endcapture -%}
     {
       "url":      {{ post.url | relative_url | jsonify }},
       "title":    {{ post.title | jsonify }},
       "excerpt":  {{ post.excerpt | strip_html | truncatewords: 18 | jsonify }},
-      "date":     {{ post.date | date: date_format | jsonify }},
+      "date":     {{ fecha | jsonify }},
       "cover":    {{ post.cover_image | default: "" | jsonify }},
       "category": {{ post.categories | first | default: "" | jsonify }},
       "author":   {{ post.author | jsonify }},

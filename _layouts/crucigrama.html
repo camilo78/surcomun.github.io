@@ -9,7 +9,7 @@ layout: base
         <span class="post-category">{{ page.categories | first }}</span>
       {%- endif -%}
       <span class="post-meta">
-        {{ page.date | date: site.minima.date_format | default: "%b %-d, %Y" }}
+        {% include fecha.html fecha=page.date %}
         {%- if page.author %} · {{ page.author }}{%- endif -%}
       </span>
     </div>

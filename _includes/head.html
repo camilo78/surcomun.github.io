@@ -2,7 +2,7 @@
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link id="main-stylesheet" rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  <link id="main-stylesheet" rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   {%- if page.cover_image -%}
     {%- if page.cover_image contains "://" -%}
       {%- assign _og_img = page.cover_image -%}
@@ -22,8 +22,9 @@
   <link rel="shortcut icon" href="{{ '/favicon.ico' | relative_url }}">
   <link rel="manifest" href="{{ '/site.webmanifest' | relative_url }}">
   <meta name="theme-color" content="#E93C35">
-  {%- if page.cover_image -%}
-  <link rel="preload" as="image" href="{{ page.cover_image }}">
+  {%- if page.cover_image and page.show_cover != false -%}
+  {%- capture _srcset -%}{%- include srcset-portada.html src=page.cover_image -%}{%- endcapture -%}
+  <link rel="preload" as="image" href="{{ page.cover_image }}"{% if _srcset != "" %} imagesrcset="{{ _srcset }}" imagesizes="(max-width: 1200px) 100vw, 1140px"{% endif %}>
   {%- endif -%}
   <link rel="preconnect" href="https://estadisticas.surcomun.com">
   {%- feed_meta -%}

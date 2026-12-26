@@ -2,10 +2,6 @@
 layout: base
 ---
 
-{%- assign months_es = "enero,febrero,marzo,abril,mayo,junio,julio,agosto,septiembre,octubre,noviembre,diciembre" |
-split: "," -%}
-{%- assign month_index = page.date | date: "%-m" | minus: 1 -%}
-{%- assign month_name = months_es[month_index] -%}
 {%- assign pdate = page.date | date_to_xmlschema -%}
 {%- assign popular_posts = site.posts | where: "popular", true -%}
 {%- assign recent_posts = site.posts | where_exp: "p", "p.url != page.url" -%}
@@ -45,7 +41,7 @@ split: "," -%}
         {%- endif -%}
         <span class="post-meta-bar__sep" aria-hidden="true">·</span>
         <time class="post-meta-bar__date dt-published" datetime="{{ pdate }}" itemprop="datePublished">
-          {{ page.date | date: "%-d" }} de {{ month_name }} de {{ page.date | date: "%Y" }}
+          {% include fecha.html fecha=page.date %}
         </time>
         <span class="post-meta-bar__sep" aria-hidden="true">·</span>
         <span class="post-meta-bar__readtime">{{ reading_mins }} min de lectura</span>
@@ -83,6 +79,7 @@ split: "," -%}
   {%- if page.cover_image and page.show_cover != false -%}
   <figure class="post-cover">
     <img src="{{ page.cover_image }}" alt="{{ page.title | escape }}" class="post-cover-image" width="1200" height="675"
+      {% include srcset-attrs.html src=page.cover_image sizes="(max-width: 1200px) 100vw, 1140px" %}
       fetchpriority="high" itemprop="image" />
     {%- if page.cover_caption -%}
     <figcaption class="post-cover-caption">{{ page.cover_caption }}</figcaption>
@@ -109,11 +106,10 @@ split: "," -%}
     <aside class="post-aside">
       {%- if popular_posts.size > 0 -%}
       <div class="most-viewed">
-        <h2 class="most-viewed__heading">Más vistos</h2>
-        <ol class="most-viewed__list">
+        <h2 class="most-viewed__heading">Recomendados</h2>
+        <ul class="most-viewed__list">
           {%- for post in popular_posts limit: 7 -%}
           <li class="most-viewed__item">
-            <span class="most-viewed__num">{{ forloop.index }}</span>
             <div class="most-viewed__content">
               {%- if post.categories.size > 0 -%}
               {%- include categoria-enlace.html categoria=post.categories.first -%}
@@ -126,11 +122,11 @@ split: "," -%}
                   href="{{ '/autores/' | relative_url }}?autor={{ post.author | url_encode }}">{{ post.author
                   }}</a></span>
               {%- endif -%}
-              <span class="post-meta">{{ post.date | date: site.minima.date_format }}</span>
+              <span class="post-meta">{% include fecha.html fecha=post.date %}</span>
             </div>
           </li>
           {%- endfor -%}
-        </ol>
+        </ul>
       </div>
       {%- endif -%}
     </aside>
@@ -167,7 +163,7 @@ split: "," -%}
         {%- if post.cover_image -%}
         <a href="{{ post.url | relative_url }}" class="recent-card__img-link" tabindex="-1">
           <img src="{{ post.cover_image }}" alt="{{ post.title | escape }}" class="recent-card__img" width="300"
-            height="200" loading="lazy" />
+            height="200" {% include srcset-attrs.html src=post.cover_image sizes="(max-width: 600px) 100vw, (max-width: 1024px) 50vw, 280px" %} loading="lazy" />
         </a>
         {%- endif -%}
         <div class="recent-card__body">
@@ -181,7 +177,7 @@ split: "," -%}
           {%- if post.author -%}
           <span class="recent-card__author">Por: <a href="{{ '/autores/' | relative_url }}?autor={{ post.author | url_encode }}">{{ post.author }}</a></span>
           {%- endif -%}
-          <span class="post-meta">{{ post.date | date: "%-d de %B de %Y" }}</span>
+          <span class="post-meta">{% include fecha.html fecha=post.date %}</span>
         </div>
       </article>
       {%- endfor -%}

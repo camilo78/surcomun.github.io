@@ -267,6 +267,22 @@
       };
     }
 
+    // Tacha las pistas cuya palabra está completa y es correcta.
+    function updateDoneClues() {
+      var items = wrap.querySelectorAll('.cw-clue-item');
+      for (var i = 0; i < items.length; i++) {
+        var dk = items[i].dataset.dir;
+        var wo = wordMap[items[i].dataset.num] && wordMap[items[i].dataset.num][dk];
+        if (!wo) continue;
+        var cells = wordCells(wo, dk === 'h' ? 'horizontal' : 'vertical');
+        var done  = true;
+        for (var k = 0; k < cells.length; k++) {
+          if (userGrid[cells[k].r][cells[k].c] !== grid[cells[k].r][cells[k].c].letter) { done = false; break; }
+        }
+        items[i].classList.toggle('cw-clue-item--done', done);
+      }
+    }
+
     // ── 5. Selección de celda ──────────────────────────────────────────────
     function selectCell(r, c, dir) {
       if (r < 0 || r >= ROWS || c < 0 || c >= COLS) return;
@@ -484,6 +500,7 @@
       if (!userGrid[r]) return;
       if (revealed[r] && revealed[r][c] && ch === '') return; // no borrar reveladas
       userGrid[r][c] = ch;
+      updateDoneClues();
       var td = getCellEl(r, c);
       if (!td) return;
       var ls = td.querySelector('.cw-letter');
@@ -595,6 +612,7 @@
         td.classList.add('cw-cell--revealed');
         td.classList.remove('cw-cell--error');
       }
+      updateDoneClues();
       saveProgress();
       if (checkComplete()) showSuccess();
     }
@@ -618,6 +636,7 @@
           td.classList.remove('cw-cell--error');
         }
       }
+      updateDoneClues();
       saveProgress();
       if (checkComplete()) showSuccess();
     }
@@ -641,6 +660,7 @@
 
       selectedRow = -1; selectedCol = -1;
       renderGrid();
+      updateDoneClues();
     }
 
     function doShare() {
@@ -714,6 +734,7 @@
     // ── Arranque ──────────────────────────────────────────────────────────
     renderGrid();
     renderClues();
+    updateDoneClues();
     setupInput();
     setupControls();
 

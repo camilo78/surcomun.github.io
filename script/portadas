@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# Genera versiones livianas (WebP) de las portadas de los artículos.
+# Correr después de agregar una imagen a assets/img/posts/. Necesita ImageMagick.
+# No toca las originales y salta las que ya están hechas.
+# Cada archivo se llama como su ancho: el HTML lo lee de ahí.
+set -euo pipefail
+cd "$(dirname "$0")/../assets/img/posts"
+
+for img in *.jpg *.jpeg *.png *.webp; do
+  [ -f "$img" ] || continue
+  dir="min/${img%.*}"
+  [ "$dir" -nt "$img" ] && continue
+  ancho=$(magick identify -format '%w' "$img")
+  original=$(stat -c %s "$img")
+  mkdir -p "$dir"
+  for w in 480 960 1440; do
+    # Si la original es apenas más ancha, se usa su ancho y se termina ahí.
+    [ $((w * 5 / 4)) -gt "$ancho" ] && w=$ancho
+    magick "$img" -resize "${w}x>" -strip -quality 78 -define webp:method=6 "$dir/$w.webp"
+    # Si convertir no ahorra nada, la versión grande es la propia original.
+    if [ "$(stat -c %s "$dir/$w.webp")" -ge "$original" ]; then
+      rm "$dir/$w.webp"
+      cp "$img" "$dir/$ancho.${img##*.}"
+      break
+    fi
+    [ "$w" -eq "$ancho" ] && break
+  done
+  touch "$dir"
+done
