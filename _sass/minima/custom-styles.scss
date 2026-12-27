@@ -3014,3 +3014,93 @@ sup[role="doc-noteref"] {
   top: -0.45em;
   line-height: 0;
 }
+
+// ══════════════════════════════════════════════════════════════
+//  MODO LECTURA (lo activa assets/js/lectura.js en los artículos)
+// ══════════════════════════════════════════════════════════════
+.lectura-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 32px;
+  padding: 0 0.8rem;
+  border: 1px solid var(--minima-link-base-color);
+  border-radius: 16px;
+  background: transparent;
+  color: var(--minima-link-base-color);
+  font-family: $font-sans;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.15s, background 0.15s;
+
+  &[hidden] { display: none; }
+
+  &:hover {
+    background: var(--minima-link-base-color);
+    color: var(--minima-background-color);
+  }
+}
+
+.lectura-salir { display: none; }
+
+html.modo-lectura {
+  // Fuera todo lo que no es el artículo. Del encabezado quedan el logo y el
+  // botón de tema; la lupa y el menú conservan su hueco para no descentrarlo.
+  .site-navbar,
+  .site-date,
+  .site-footer,
+  .site-footer ~ *,
+  .page-content > .wrapper > :not(.post),
+  .post-aside,
+  .post-meta-bar__share,
+  .post-tags,
+  #disqus_thread,
+  .comments-disabled-message { display: none; }
+
+  .search-btn,
+  .nav-hamburger { visibility: hidden; }
+
+  .post {
+    max-width: 42rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .post-layout { display: block; }
+  .post-meta-bar { justify-content: center; }
+
+  .post-content {
+    font-size: 1.4rem;
+    line-height: 1.6;
+  }
+
+  .lectura-salir {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 900;
+    min-height: 44px;
+    padding: 0 1.1rem;
+    border: 1px solid var(--minima-border-color-01);
+    border-radius: 22px;
+    background: var(--minima-background-color);
+    color: var(--minima-text-color);
+    font-family: $font-sans;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+
+    &:hover { color: var(--minima-link-base-color); }
+  }
+}
+
+@media print {
+  .lectura-btn,
+  html.modo-lectura .lectura-salir { display: none; }
+}
