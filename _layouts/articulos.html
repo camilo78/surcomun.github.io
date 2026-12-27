@@ -1,0 +1,15 @@
+---
+layout: base
+---
+<div class="home">
+  <header class="category-header">
+    <h1 class="category-header__title">{{ page.title | escape }}</h1>
+    <p class="category-header__count">{{ site.posts.size }} artículos</p>
+  </header>
+
+  <div class="latest-grid">
+    {%- for post in site.posts -%}
+    {% include tarjeta.html post=post titulo="h2" sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 380px" %}
+    {%- endfor -%}
+  </div>
+</div>

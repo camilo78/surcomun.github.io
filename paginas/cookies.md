@@ -2,6 +2,7 @@
 layout: page-with-toc
 title: Política de cookies
 permalink: /cookies/
+description: "Qué cookies y almacenamiento local usa surcomun.com, para qué sirven y cómo controlarlos."
 ---
 
 *Última actualización: mayo de 2026*

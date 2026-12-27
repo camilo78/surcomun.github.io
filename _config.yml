@@ -5,8 +5,20 @@ author:
   name: Sur Común
   email: redaccion@surcomun.com
 
-description: >
-  Pensar el Sur, defender lo común.
+# Lema: acompaña al nombre en el título de la portada.
+tagline: "Pensar el Sur, defender lo común."
+
+# Lo que muestran los buscadores en la portada y en las páginas sin
+# descripción propia.
+description: >-
+  Revista digital independiente de Honduras: análisis y crítica de política,
+  tecnología, ciencia y cultura. Lectura libre y sin publicidad.
+
+# Perfiles oficiales, para la ficha que leen los buscadores.
+redes:
+  - "https://www.facebook.com/profile.php?id=61560191371333"
+  - "https://www.instagram.com/sur_comun/"
+  - "https://x.com/sur_comun"
 
 lang: es
 
@@ -16,24 +28,26 @@ theme: minima
 plugins:
   - jekyll-feed
   - jekyll-seo-tag
-  - jekyll-paginate-v2
+  - jekyll-redirect-from
   - jekyll-sitemap
 
-
-paginate: 6
-paginate_path: '/page:num/'
-
-pagination:
-  enabled: true
-  per_page: 6
-  permalink: '/page:num/'
-  sort_field: 'date'
-  sort_reverse: true
 
 sass:
   style: compressed
   quiet_deps: true
   silence_deprecations: [import]
+
+# Esta lista reemplaza a la que Jekyll trae por defecto, así que hay que
+# repetirla. History.markdown es el historial de la plantilla Minima.
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor/bundle/
+  - vendor/cache/
+  - vendor/gems/
+  - vendor/ruby/
+  - History.markdown
 
 # URL base del sitio (actualizar según necesario)
 url: "https://surcomun.com"
@@ -102,6 +116,8 @@ footer:
   columns:
     - heading: Secciones
       links:
+        - text: Todos los artículos
+          url: /articulos/
         - text: Editorial
           url: /categorias/editorial/
         - text: Tecnología

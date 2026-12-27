@@ -2,17 +2,9 @@
 layout: base
 ---
 <div class="home">
+  <h1 class="visually-hidden">{{ site.title | escape }}: revista digital independiente de Honduras</h1>
   {{ content }}
 
-
-  {%- comment -%}── Posts paginados (o todos si no hay paginación) ──{%- endcomment -%}
-  {%- if site.pagination.enabled -%}
-    {%- assign paged_posts = paginator.posts -%}
-    {%- assign current_page = paginator.page -%}
-  {%- else -%}
-    {%- assign paged_posts = site.posts -%}
-    {%- assign current_page = 1 -%}
-  {%- endif -%}
 
   {%- comment -%}── Editorial: siempre el último de categoría editorial ──{%- endcomment -%}
   {%- assign editorial_post = nil -%}
@@ -28,9 +20,7 @@ layout: base
   {%- comment -%}
     ── Grid: todo lo que no está ya arriba, sin repetir ──
     Se descartan el editorial, los destacados y los editoriales sin
-    `hidden: false`. Como el paginador cuenta esos artículos, las páginas
-    se calculan acá sobre los que quedan. Si una página del paginador queda
-    vacía (/page2/ sigue existiendo), muestra los artículos que le tocaban.
+    `hidden: false`. Se muestran los 6 más nuevos; el resto está en /articulos/.
   {%- endcomment -%}
   {%- assign rest_posts = "" | split: "" -%}
   {%- for post in site.posts -%}
@@ -39,11 +29,7 @@ layout: base
       {%- assign rest_posts = rest_posts | push: post -%}
     {%- endunless -%}
   {%- endfor -%}
-  {%- assign per_page = site.paginate | default: 6 -%}
-  {%- assign total_pages = rest_posts.size | plus: per_page | minus: 1 | divided_by: per_page -%}
-  {%- assign desde = current_page | minus: 1 | times: per_page -%}
-  {%- assign grid_posts = rest_posts | slice: desde, per_page -%}
-  {%- if grid_posts.size == 0 or grid_posts == nil -%}{%- assign grid_posts = paged_posts -%}{%- endif -%}
+  {%- assign grid_posts = rest_posts | slice: 0, 6 -%}
 
   {%- comment -%}── Recomendados: marcados a mano con popular: true ──{%- endcomment -%}
   {%- assign popular_posts = site.posts | where: "popular", true -%}
@@ -165,75 +151,21 @@ layout: base
   <div class="home-body">
     <main class="home-main">
 
-      <!-- ── ÚLTIMAS NOTICIAS: grid 3 columnas paginado ── -->
+      <!-- ── ÚLTIMAS NOTICIAS: grid 3 columnas ── -->
       {%- if grid_posts.size > 0 -%}
       <section class="home-section">
         <h2 class="home-section__heading">Últimas publicaciones</h2>
         <div class="latest-grid">
           {%- for post in grid_posts -%}
-          {%- assign mins = post.content | number_of_words | divided_by: 200 -%}
-          {%- if mins < 1 -%}{%- assign mins = 1 -%}{%- endif -%}
-          <article class="news-card">
-            {%- if post.cover_image -%}
-            <a href="{{ post.url | relative_url }}" class="news-card__img-link">
-              <img src="{{ post.cover_image }}" alt="{{ post.title | escape }}" class="news-card__img" width="160" height="100" {% include srcset-attrs.html src=post.cover_image sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 300px" %} loading="lazy">
-            </a>
-            {%- endif -%}
-            <div class="news-card__body">
-              {%- if post.categories.size > 0 -%}
-                {%- include categoria-enlace.html categoria=post.categories.first -%}
-              {%- endif -%}
-              <h3 class="news-card__title">
-                <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
-              </h3>
-              {%- assign author_display = post.author | join: ", " -%}
-              {%- if author_display != "" -%}
-                <span class="news-card__author">Por: <a href="{{ '/autores/' | relative_url }}?autor={{ post.author | url_encode }}">{{ author_display }}</a></span>
-              {%- endif -%}
-              <p class="news-card__excerpt">{{ post.excerpt | strip_html | truncatewords: 16 }}</p>
-              <div class="news-card__footer">
-                <span class="post-meta">{% include fecha.html fecha=post.date %}</span>
-                <span class="news-card__readtime">{{ mins }} min de lectura</span>
-              </div>
-            </div>
-          </article>
+          {% include tarjeta.html post=post sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 300px" %}
           {%- endfor -%}
         </div>
       </section>
       {%- endif -%}
 
-      <!-- ── PAGINACIÓN ── -->
-      {%- if total_pages > 1 and current_page <= total_pages -%}
-      <nav class="pagination" aria-label="Paginación">
-        {%- if paginator.previous_page -%}
-          <a href="{{ paginator.previous_page_path | relative_url }}" class="pagination__btn pagination__btn--prev">
-            &larr; Anterior
-          </a>
-        {%- else -%}
-          <span class="pagination__btn pagination__btn--prev pagination__btn--disabled">&larr; Anterior</span>
-        {%- endif -%}
-
-        <div class="pagination__pages">
-          {%- for i in (1..total_pages) -%}
-            {%- if i == paginator.page -%}
-              <span class="pagination__page pagination__page--active">{{ i }}</span>
-            {%- elsif i == 1 -%}
-              <a href="{{ '/' | relative_url }}" class="pagination__page">{{ i }}</a>
-            {%- else -%}
-              <a href="{{ site.paginate_path | replace: ':num', i | relative_url }}" class="pagination__page">{{ i }}</a>
-            {%- endif -%}
-          {%- endfor -%}
-        </div>
-
-        {%- if current_page < total_pages -%}
-          <a href="{{ paginator.next_page_path | relative_url }}" class="pagination__btn pagination__btn--next">
-            Siguiente &rarr;
-          </a>
-        {%- else -%}
-          <span class="pagination__btn pagination__btn--next pagination__btn--disabled">Siguiente &rarr;</span>
-        {%- endif -%}
-      </nav>
-      {%- endif -%}
+      <p class="ver-todos">
+        <a href="{{ '/articulos/' | relative_url }}" class="ver-todos__btn">Ver todos los artículos <span aria-hidden="true">&rarr;</span></a>
+      </p>
 
     </main>
 

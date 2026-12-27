@@ -1,0 +1,21 @@
+{%- comment -%}
+  Metadatos para buscadores y redes. Usa jekyll-seo-tag para el título, la
+  descripción y la dirección canónica, y cambia dos cosas que el plugin no
+  resuelve porque aquí la portada se llama `cover_image` y no `image`:
+  la tarjeta grande con imagen y la ficha JSON-LD (_includes/ficha.html).
+{%- endcomment -%}
+{%- capture _seo -%}{%- seo -%}{%- endcapture -%}
+{%- assign _img = page.cover_image | default: '/assets/img/compartir.png' | absolute_url -%}
+{{ _seo | split: '<script type="application/ld+json">' | first | replace: '<meta name="twitter:card" content="summary" />', '<meta name="twitter:card" content="summary_large_image" />' }}
+  <meta property="og:image" content="{{ _img }}">
+  <meta property="og:image:alt" content="{{ page.title | default: site.title | strip_html | escape_once }}">
+  <meta name="twitter:image" content="{{ _img }}">
+  <meta name="twitter:site" content="@sur_comun">
+  {%- comment -%} Una sección sin artículos no se ofrece a los buscadores; al publicar el primero, vuelve sola. {%- endcomment -%}
+  {%- if page.layout == 'category' -%}
+    {%- assign _en_seccion = site.posts | where_exp: "p", "p.categories contains page.category" -%}
+    {%- if _en_seccion.size == 0 %}
+  <meta name="robots" content="noindex, follow">
+    {%- endif -%}
+  {%- endif %}
+  {% include ficha.html imagen=_img %}

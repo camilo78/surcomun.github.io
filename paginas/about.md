@@ -2,6 +2,7 @@
 layout: page-with-toc
 title: Acerca de Sur Común
 permalink: /about/
+description: "Qué es Sur Común: una revista digital independiente que analiza la política, la tecnología, la ciencia y la cultura desde Honduras."
 ---
 
 **Sur Común** es una revista digital independiente dedicada al análisis, la crítica y la divulgación. No aspiramos a ser un medio de noticias ni a competir en la carrera del último titular: nos interesa el paso más lento, el que permite entender antes que reaccionar.

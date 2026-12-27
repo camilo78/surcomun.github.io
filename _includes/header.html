@@ -74,9 +74,9 @@
       </svg>
       <label for="search-input" class="visually-hidden">Buscar artículos</label>
       <input type="search" id="search-input" class="search-overlay__input"
-             placeholder="Buscar artículos, categorías…" autocomplete="off" spellcheck="false" />
+             placeholder="Buscar artículos, autores, temas…" autocomplete="off" spellcheck="false" />
     </div>
-    <div id="search-results" class="search-overlay__results"></div>
+    <div id="search-results" class="search-overlay__results" aria-live="polite"></div>
   </div>
   <div class="search-overlay__backdrop" id="search-backdrop"></div>
 </div>
@@ -186,29 +186,128 @@
   }
 
   function loadPosts() {
-    fetch('{{ "/search.json" | relative_url }}')
-      .then(function (r) { return r.json(); })
-      .then(function (data) { posts = data; })
-      .catch(function () { posts = []; });
+    fetch('{{ "/search.json" | relative_url }}?v={{ site.time | date: "%s" }}')
+      .then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        return r.json();
+      })
+      .then(function (data) {
+        posts = data.map(preparar);
+        // Lo que se haya escrito mientras cargaba también se busca.
+        runSearch(input.value.trim());
+      })
+      .catch(function () {
+        results.innerHTML = '<p class="search-no-results">El buscador no está disponible en este momento.</p>';
+      });
+  }
+
+  // Minúsculas, sin tildes y con los signos como espacios. Cada carácter da
+  // exactamente uno: así una posición acá es la misma en el texto original.
+  function plano(texto) {
+    return texto.replace(/[^a-z0-9 ]/g, function (c) {
+      var n = c.normalize('NFD').charAt(0).toLowerCase();
+      return /[a-z0-9]/.test(n) ? n : ' ';
+    });
+  }
+
+  // El HTML del artículo trae entidades (&amp;); se pasan a texto normal.
+  function sinEntidades(html) {
+    return new DOMParser().parseFromString(html, 'text/html').documentElement.textContent;
+  }
+
+  function escapar(texto) {
+    return texto.replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+
+  function preparar(p) {
+    p.excerpt = sinEntidades(p.excerpt || '');
+    p.text = sinEntidades(p.text || '');
+    // Dónde se busca y cuánto pesa cada lugar para ordenar.
+    p.campos = [
+      [p.title, 8], [p.author, 6], [p.tags, 4], [p.excerpt, 2], [p.text, 1]
+    ].map(function (c) {
+      return { plano: ' ' + plano((c[0] || '').normalize('NFC')), peso: c[1] };
+    });
+    return p;
+  }
+
+  // Todas las palabras tienen que aparecer, cada una al comienzo de una
+  // palabra del artículo. Devuelve 0 si falta alguna.
+  function puntaje(p, palabras) {
+    var total = 0;
+    for (var i = 0; i < palabras.length; i++) {
+      var campo = p.campos.filter(function (c) {
+        return c.plano.indexOf(' ' + palabras[i]) >= 0;
+      })[0];
+      if (!campo) return 0;
+      total += campo.peso;
+    }
+    // La frase tal cual vale más que las palabras sueltas.
+    var frase = ' ' + palabras.join(' ');
+    p.campos.forEach(function (c) {
+      if (palabras.length > 1 && c.plano.indexOf(frase) >= 0) total += c.peso;
+    });
+    return total;
+  }
+
+  function resaltar(texto, palabras) {
+    texto = texto.normalize('NFC');
+    var base = ' ' + plano(texto);
+    var marcas = [];
+    palabras.forEach(function (w) {
+      for (var i = base.indexOf(' ' + w); i >= 0; i = base.indexOf(' ' + w, i + 1)) {
+        marcas.push([i, i + w.length]);
+      }
+    });
+    marcas.sort(function (a, b) { return a[0] - b[0] || b[1] - a[1]; });
+    var html = '', fin = 0;
+    marcas.forEach(function (m) {
+      if (m[0] < fin) return;
+      html += escapar(texto.slice(fin, m[0])) + '<mark>' + escapar(texto.slice(m[0], m[1])) + '</mark>';
+      fin = m[1];
+    });
+    return html + escapar(texto.slice(fin));
+  }
+
+  // El resumen, salvo que alguna palabra esté sólo en el texto: entonces se
+  // muestra el fragmento donde aparece, para que se entienda el resultado.
+  function fragmento(p, palabras) {
+    var enTexto = palabras.filter(function (w) {
+      return !p.campos.slice(0, 4).some(function (c) { return c.plano.indexOf(' ' + w) >= 0; });
+    });
+    if (!enTexto.length) return p.excerpt;
+    var base = p.campos[4].plano;
+    var pos = base.indexOf(' ' + palabras.join(' '));
+    if (pos < 0) pos = base.indexOf(' ' + enTexto[0]);
+    var texto = p.text.normalize('NFC');
+    var ini = pos > 60 ? texto.indexOf(' ', pos - 60) + 1 : 0;
+    if (ini > pos) ini = pos;
+    var fin = texto.indexOf(' ', pos + 110);
+    if (fin < 0) fin = texto.length;
+    return (ini ? '…' : '') + texto.slice(ini, fin) + (fin < texto.length ? '…' : '');
   }
 
   function runSearch(q) {
     if (!posts || q.length < 2) { results.innerHTML = ''; return; }
-    var lq = q.toLowerCase();
-    var matches = posts.filter(function (p) {
-      return p.title.toLowerCase().indexOf(lq) >= 0 ||
-             p.excerpt.toLowerCase().indexOf(lq) >= 0 ||
-             (p.category && p.category.toLowerCase().indexOf(lq) >= 0);
-    });
+    var palabras = plano(q.normalize('NFC')).split(' ').filter(Boolean);
+    var matches = !palabras.length ? [] : posts.map(function (p) {
+      return { p: p, n: puntaje(p, palabras) };
+    }).filter(function (m) { return m.n > 0; })
+      .sort(function (a, b) { return b.n - a.n; });
     if (!matches.length) {
-      results.innerHTML = '<p class="search-no-results">Sin resultados para <strong>' + q + '</strong>.</p>';
+      results.innerHTML = '<p class="search-no-results">Sin resultados para <strong>' + escapar(q) + '</strong>.</p>';
       return;
     }
-    results.innerHTML = matches.slice(0, 8).map(function (p) {
-      return '<a href="' + p.url + '" class="search-result">' +
-        (p.category ? '<span class="search-result__cat">' + p.category + '</span>' : '') +
-        '<span class="search-result__title">' + p.title + '</span>' +
-        '<span class="search-result__excerpt">' + p.excerpt + '</span>' +
+    results.innerHTML = matches.slice(0, 20).map(function (m) {
+      var p = m.p;
+      return '<a href="' + escapar(p.url) + '" class="search-result">' +
+        (p.category ? '<span class="search-result__cat">' + escapar(p.category) + '</span>' : '') +
+        '<span class="search-result__title">' + resaltar(p.title, palabras) + '</span>' +
+        '<span class="search-result__excerpt">' +
+          (p.author ? 'Por ' + resaltar(p.author, palabras) + ' · ' : '') +
+          resaltar(fragmento(p, palabras), palabras) + '</span>' +
       '</a>';
     }).join('');
   }

@@ -2,6 +2,7 @@
 layout: page
 title: Suscribirse
 permalink: /suscribirse/
+description: "Recibí por correo un aviso con cada artículo nuevo de Sur Común, sin publicidad y sin costo."
 ---
 
 Ningún algoritmo decide qué te llega de Sur Común. No pagamos por alcance, no competimos por aparecer en un muro y no publicamos con la frecuencia que exigen las redes para no volverse invisibles. Eso tiene una consecuencia práctica: si dependés de que una plataforma te muestre lo que publicamos, tarde o temprano vas a dejar de verlo.

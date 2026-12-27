@@ -2,6 +2,7 @@
 layout: page-with-toc
 title: Contacto
 permalink: /contacto/
+description: "Escribile a la redacción de Sur Común: consultas, correcciones y propuestas de artículos, ensayos, reseñas y columnas de opinión."
 ---
  
 Sur Común se escribe con puertas abiertas. Si tenés algo que proponer, corregir, debatir o compartir, hay distintas maneras de llegar a nosotros: elegí la que mejor se ajuste a lo que necesitás.

@@ -1,0 +1,77 @@
+{%- comment -%}
+  Ficha JSON-LD: dice a los buscadores quién publica, quién firma y con qué
+  licencia. La revista es una organización, no una persona.
+{%- endcomment -%}
+{%- assign _inicio = '/' | absolute_url -%}
+{%- assign _org = _inicio | append: '#organizacion' -%}
+{%- assign _url = page.url | replace: 'index.html', '' | absolute_url -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": {{ _org | jsonify }},
+      "name": {{ site.title | jsonify }},
+      "url": {{ _inicio | jsonify }},
+      "description": {{ site.description | strip | jsonify }},
+      "email": {{ site.author.email | jsonify }},
+      "logo": {
+        "@type": "ImageObject",
+        "url": {{ '/assets/img/logo-original.png' | absolute_url | jsonify }},
+        "width": 2048,
+        "height": 1000
+      },
+      "sameAs": {{ site.redes | jsonify }}
+    },
+    {%- if page.layout == 'post' %}
+    {
+      "@type": "BlogPosting",
+      "@id": {{ _url | append: '#articulo' | jsonify }},
+      "mainEntityOfPage": {{ _url | jsonify }},
+      "url": {{ _url | jsonify }},
+      "headline": {{ page.title | strip_html | jsonify }},
+      {%- if page.subtitle %}
+      "alternativeHeadline": {{ page.subtitle | strip_html | jsonify }},
+      {%- endif %}
+      "description": {{ page.excerpt | strip_html | strip_newlines | strip | jsonify }},
+      "image": [{{ include.imagen | jsonify }}],
+      "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+      "dateModified": {{ page.last_modified_at | default: page.date | date_to_xmlschema | jsonify }},
+      "inLanguage": {{ site.lang | jsonify }},
+      "isAccessibleForFree": true,
+      "articleSection": {{ page.categories | jsonify }},
+      "keywords": {{ page.tags | jsonify }},
+      {%- case page.license -%}
+        {%- when 'CC BY 4.0' %}
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+        {%- when 'CC BY-SA 4.0' %}
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      {%- endcase -%}
+      {%- assign _autores = page.author | default: site.title | join: '|' | split: '|' %}
+      "author": [
+        {%- for _a in _autores -%}
+          {%- if _a == site.title -%}
+        { "@id": {{ _org | jsonify }} }
+          {%- else -%}
+        { "@type": "Person", "name": {{ _a | jsonify }}, "url": {{ '/autores/?autor=' | absolute_url | append: _a | replace: ' ', '+' | jsonify }} }
+          {%- endif -%}
+          {%- unless forloop.last -%},{%- endunless -%}
+        {%- endfor -%}
+      ],
+      "publisher": { "@id": {{ _org | jsonify }} }
+    }
+    {%- else %}
+    {
+      "@type": {% if page.layout == 'home' %}"WebSite"{% elsif page.url == '/about/' %}"AboutPage"{% elsif page.layout == 'category' or page.layout == 'articulos' %}"CollectionPage"{% else %}"WebPage"{% endif %},
+      "@id": {{ _url | append: '#pagina' | jsonify }},
+      "url": {{ _url | jsonify }},
+      "name": {{ page.title | default: site.title | jsonify }},
+      "description": {{ page.description | default: site.description | strip | jsonify }},
+      "inLanguage": {{ site.lang | jsonify }},
+      "publisher": { "@id": {{ _org | jsonify }} }
+    }
+    {%- endif %}
+  ]
+}
+</script>

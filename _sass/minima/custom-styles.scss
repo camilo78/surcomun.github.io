@@ -580,6 +580,7 @@ html[data-theme="dark"] {
   }
 
   &__input {
+    min-width: 0; // sin esto, en el celular la «x» se sale por la derecha
     flex: 1;
     border: none;
     outline: none;
@@ -672,6 +673,13 @@ body.search-open { overflow: hidden; }
     line-height: 1.4;
     margin-top: 0.2rem;
   }
+}
+
+// Palabra encontrada: en negrita y rojo, sin el fondo amarillo del navegador.
+.search-result mark {
+  background: none;
+  color: var(--minima-link-base-color);
+  font-weight: 700;
 }
 
 .search-no-results {
@@ -1827,6 +1835,18 @@ body.search-open { overflow: hidden; }
       color: #fff;
       border-color: #E93C35;
     }
+  }
+}
+
+// — «Ver todos los artículos», al pie de Últimas publicaciones —
+.ver-todos {
+  margin: 1.5rem 0 0;
+  text-align: center;
+
+  &__btn {
+    @include boton-relleno(0.8rem);
+    padding: 0.5rem 1.25rem;
+    border-radius: 3px;
   }
 }
 

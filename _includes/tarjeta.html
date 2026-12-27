@@ -1,0 +1,32 @@
+{%- comment -%}
+  Tarjeta de artículo para las grillas (portada y /articulos/).
+  Uso: {% raw %}{% include tarjeta.html post=post sizes="…" titulo="h2" %}{% endraw %}. `titulo` es h3 si no se indica.
+{%- endcomment -%}
+{%- assign _post = include.post -%}
+{%- assign _h = include.titulo | default: 'h3' -%}
+{%- assign mins = _post.content | number_of_words | divided_by: 200 -%}
+{%- if mins < 1 -%}{%- assign mins = 1 -%}{%- endif -%}
+<article class="news-card">
+  {%- if _post.cover_image -%}
+  <a href="{{ _post.url | relative_url }}" class="news-card__img-link">
+    <img src="{{ _post.cover_image }}" alt="{{ _post.title | escape }}" class="news-card__img" width="160" height="100" {% include srcset-attrs.html src=_post.cover_image sizes=include.sizes %} loading="lazy">
+  </a>
+  {%- endif -%}
+  <div class="news-card__body">
+    {%- if _post.categories.size > 0 -%}
+      {%- include categoria-enlace.html categoria=_post.categories.first -%}
+    {%- endif -%}
+    <{{ _h }} class="news-card__title">
+      <a href="{{ _post.url | relative_url }}">{{ _post.title | escape }}</a>
+    </{{ _h }}>
+    {%- assign author_display = _post.author | join: ", " -%}
+    {%- if author_display != "" -%}
+      <span class="news-card__author">Por: <a href="{{ '/autores/' | relative_url }}?autor={{ _post.author | url_encode }}">{{ author_display }}</a></span>
+    {%- endif -%}
+    <p class="news-card__excerpt">{{ _post.excerpt | strip_html | truncatewords: 16 }}</p>
+    <div class="news-card__footer">
+      <span class="post-meta">{% include fecha.html fecha=_post.date %}</span>
+      <span class="news-card__readtime">{{ mins }} min de lectura</span>
+    </div>
+  </div>
+</article>

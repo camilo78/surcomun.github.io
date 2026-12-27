@@ -36,7 +36,7 @@ Sitio web de periodismo independiente construido con Jekyll. Cubre varis temáti
 | ------ | ------- |
 | `jekyll-feed` | Genera feed RSS/Atom |
 | `jekyll-seo-tag` | Meta tags SEO automáticos |
-| `jekyll-paginate-v2` | Paginación avanzada (6 posts por página) |
+| `jekyll-redirect-from` | Redirecciones de direcciones viejas (`/page2/` → `/articulos/`) |
 | `jekyll-toc` | Tabla de contenidos automática en posts |
 
 ---
@@ -56,7 +56,7 @@ Las fuentes se cargan desde Google Fonts:
 ## Características principales
 
 - **Modo oscuro/claro** — toggle manual + detección automática por sistema operativo (`prefers-color-scheme`). Estado persistido en `localStorage`. Implementado con atributo `data-theme` en `<html>` y CSS custom properties (`--minima-*`).
-- **Búsqueda** — overlay de búsqueda con JavaScript vanilla que consume `search.json` generado por Jekyll. Filtra por título, extracto y categoría.
+- **Búsqueda** — overlay de búsqueda con JavaScript vanilla que consume `search.json` generado por Jekyll. Busca en título, autor, categorías, etiquetas, extracto y texto completo, sin distinguir tildes ni mayúsculas.
 - **Categorías dinámicas** — el navbar lista automáticamente solo las categorías que tienen al menos un post publicado. Cada categoría tiene su propia página con layout `category`.
 - **Crucigrama interactivo** — sección de pasatiempos con crucigrama custom, estilos propios en `assets/css/crucigrama.css` y lógica en `assets/js/`.
 - **Integración Ko-fi** — botón de apoyo configurable desde `_config.yml` (`kofi.username`).

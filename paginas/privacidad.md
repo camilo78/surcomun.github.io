@@ -2,6 +2,7 @@
 layout: page-with-toc
 title: Política de privacidad
 permalink: /privacidad/
+description: "Qué hace y qué no hace Sur Común con tu información cuando leés la revista o te suscribís al boletín."
 ---
 
 *Última actualización: agosto de 2026*

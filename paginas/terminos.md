@@ -2,6 +2,7 @@
 layout: page-with-toc
 title: Términos de uso
 permalink: /terminos/
+description: "Condiciones de acceso, uso y reproducción de los contenidos de Sur Común."
 ---
 
 *Última actualización: abril de 2026*
